@@ -9,6 +9,7 @@ import { loginTranslations } from "../i18n/login";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { LanguageSwitcher } from "../i18n/LanguageSwitcher";
 import { QrLogo } from "../components/QrLogo";
+import { LegalFooter } from "../components/LegalFooter";
 
 export default function LoginPage() {
   const { lang } = useLanguage();
@@ -273,6 +274,8 @@ export default function LoginPage() {
               </Link>
             </div>
           </div>
+
+          <LegalFooter />
         </div>
       </div>
     </main>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: "Lisichka Terms & Conditions",
+  title: "Nutzungsbedingungen · Lisichka",
+  description: "Terms of use for the Lisichka attendance app",
 };
 
 export default function TermsLayout({

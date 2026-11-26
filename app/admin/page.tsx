@@ -15,6 +15,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/supabase";
+import { LegalFooter } from "../components/LegalFooter";
 
 type AttendanceRow = {
   id: string;
@@ -329,6 +330,8 @@ export default function AdminPage() {
               ← Back to login
             </Link>
           </div>
+
+          <LegalFooter />
         </div>
       </div>
     </main>

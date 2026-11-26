@@ -34,7 +34,11 @@ export type RegisterStrings = {
   pictureHint: string;
   agreePrefix: string;
   termsLink: string;
+  agreeMiddle: string;
+  privacyLink: string;
   agreeSuffix: string;
+  guardianConsent: string;
+  msgGuardianConsent: string;
   register: string;
   creating: string;
   processing: string;
@@ -89,14 +93,20 @@ export const registerTranslations: Record<LangCode, RegisterStrings> = {
     fromGallery: "From Gallery",
     selectedPrefix: "Selected:",
     pictureHint: "PNG, JPG, WEBP — max 5MB",
-    agreePrefix: "I agree with the",
-    termsLink: "Lisichka Terms & Conditions",
+    agreePrefix: "I agree to the",
+    termsLink: "terms of use",
+    agreeMiddle: "and have read the",
+    privacyLink: "privacy notice",
     agreeSuffix: "",
+    guardianConsent:
+      "I am under 18, and my parent or legal guardian agrees to this registration.",
+    msgGuardianConsent:
+      "If you are under 18, please confirm that a parent or legal guardian agrees.",
     register: "Register",
     creating: "Creating Account...",
     processing: "Processing...",
     alreadyHaveAccount: "Already have an account?",
-    msgMustAgree: "You must agree to the Terms & Conditions",
+    msgMustAgree: "Please agree to the terms of use",
     msgUploadPicture: "Please upload a picture",
     msgSignupFailed: "Signup failed",
     msgImageTooLarge: "Image must be 5MB or smaller",
@@ -145,13 +155,19 @@ export const registerTranslations: Record<LangCode, RegisterStrings> = {
     selectedPrefix: "Избрано:",
     pictureHint: "PNG, JPG, WEBP — макс. 5 МБ",
     agreePrefix: "Съгласявам се с",
-    termsLink: "Общите условия на Lisichka",
+    termsLink: "Условията за ползване",
+    agreeMiddle: "и прочетох",
+    privacyLink: "информацията за поверителност",
     agreeSuffix: "",
+    guardianConsent:
+      "Под 18 години съм и мой родител или законен настойник е съгласен с тази регистрация.",
+    msgGuardianConsent:
+      "Ако си под 18 години, моля, потвърди, че родител или законен настойник е съгласен.",
     register: "Регистрация",
     creating: "Създаване на профил...",
     processing: "Обработва се...",
     alreadyHaveAccount: "Вече имаш профил?",
-    msgMustAgree: "Трябва да приемеш Общите условия",
+    msgMustAgree: "Трябва да приемеш Условията за ползване",
     msgUploadPicture: "Моля, качи снимка",
     msgSignupFailed: "Регистрацията е неуспешна",
     msgImageTooLarge: "Снимката трябва да е най-много 5 МБ",
@@ -200,13 +216,19 @@ export const registerTranslations: Record<LangCode, RegisterStrings> = {
     selectedPrefix: "Ausgewählt:",
     pictureHint: "PNG, JPG, WEBP — max. 5 MB",
     agreePrefix: "Ich stimme den",
-    termsLink: "Lisichka Geschäftsbedingungen",
-    agreeSuffix: "zu",
+    termsLink: "Nutzungsbedingungen",
+    agreeMiddle: "zu und habe die",
+    privacyLink: "Datenschutzhinweise",
+    agreeSuffix: "gelesen",
+    guardianConsent:
+      "Ich bin unter 18 und ein Elternteil bzw. eine erziehungsberechtigte Person ist mit dieser Registrierung einverstanden.",
+    msgGuardianConsent:
+      "Wenn du unter 18 bist, bestätige bitte, dass ein Elternteil oder eine erziehungsberechtigte Person einverstanden ist.",
     register: "Registrieren",
     creating: "Konto wird erstellt...",
     processing: "Wird verarbeitet...",
     alreadyHaveAccount: "Hast du bereits ein Konto?",
-    msgMustAgree: "Du musst den Geschäftsbedingungen zustimmen",
+    msgMustAgree: "Bitte stimme den Nutzungsbedingungen zu",
     msgUploadPicture: "Bitte lade ein Bild hoch",
     msgSignupFailed: "Registrierung fehlgeschlagen",
     msgImageTooLarge: "Das Bild darf höchstens 5 MB groß sein",

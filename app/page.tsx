@@ -11,6 +11,43 @@ import { registerTranslations } from "./i18n/register";
 import { useLanguage } from "./i18n/LanguageProvider";
 import { LanguageSwitcher } from "./i18n/LanguageSwitcher";
 import { QrLogo } from "./components/QrLogo";
+import { LegalFooter } from "./components/LegalFooter";
+
+// Age range value that means "under 18" (see ageRangeOptions in i18n/register.ts)
+const MINOR_AGE_RANGE = "0-18";
+
+function CheckBox({
+  checked,
+  onChange,
+  children,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="flex items-start gap-3 cursor-pointer select-none">
+      <div className="relative mt-0.5 flex-shrink-0">
+        <input
+          type="checkbox"
+          className="peer sr-only"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+        />
+        <div className="w-5 h-5 rounded-md border-2 border-zinc-300 bg-white peer-checked:bg-orange-400 peer-checked:border-orange-400 peer-focus-visible:ring-4 peer-focus-visible:ring-orange-400/30 transition-all duration-200 flex items-center justify-center">
+          {checked && (
+            <svg className="w-3 h-3 text-black" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M2 6l3 3 5-5" />
+            </svg>
+          )}
+        </div>
+      </div>
+      <span className="text-sm text-zinc-600 leading-snug">
+        {children}
+      </span>
+    </label>
+  );
+}
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -38,11 +75,21 @@ export default function RegisterPage() {
 
   const [loading, setLoading] = useState(false);
   const [agreed, setAgreed] = useState(false);
+  const [guardianConsent, setGuardianConsent] = useState(false);
+
+  const isMinor = birthDate === MINOR_AGE_RANGE;
 
   async function signUp() {
     setMessage("");
     setMessageType("");
     setLoading(true);
+
+    if (isMinor && !guardianConsent) {
+      setMessageType("error");
+      setMessage(t.msgGuardianConsent);
+      setLoading(false);
+      return;
+    }
 
     if (!agreed) {
       setMessageType("error");
@@ -80,7 +127,7 @@ export default function RegisterPage() {
     const fileExt = picture.name.split(".").pop();
     const fileName = `${user.id}.${fileExt}`;
 
-    // UPLOAD IMAGE
+    // UPLOAD IMAGE (the bucket is private; only the owner and admins can read it)
     const { error: uploadError } = await supabase.storage
       .from("profile-pictures")
       .upload(fileName, picture);
@@ -94,23 +141,16 @@ export default function RegisterPage() {
       return;
     }
 
-    // GET PUBLIC URL
-    const {
-      data: { publicUrl },
-    } = supabase.storage
-      .from("profile-pictures")
-      .getPublicUrl(fileName);
-
-    console.log("IMAGE URL:", publicUrl);
-
     // INSERT PROFILE
+    // `picture` stores the file's path in the bucket, not a public link.
     const { error: insertError } = await supabase
       .from("profiles")
       .insert({
         id: user.id,
         name: name,
         birth_date: birthDate,
-        picture: publicUrl,
+        picture: fileName,
+        parental_consent: isMinor && guardianConsent,
         basic_info: [
           referralSource,
           danceExperience,
@@ -382,37 +422,40 @@ export default function RegisterPage() {
               </p>
             </div>
 
-            {/* Terms & Conditions */}
-            <div className="flex flex-col gap-2">
-              <label className="flex items-start gap-3 cursor-pointer select-none">
-                <div className="relative mt-0.5 flex-shrink-0">
-                  <input
-                    type="checkbox"
-                    className="peer sr-only"
-                    checked={agreed}
-                    onChange={(e) => setAgreed(e.target.checked)}
-                  />
-                  <div className="w-5 h-5 rounded-md border-2 border-zinc-300 bg-white peer-checked:bg-orange-400 peer-checked:border-orange-400 transition-all duration-200 flex items-center justify-center">
-                    {agreed && (
-                      <svg className="w-3 h-3 text-black" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M2 6l3 3 5-5" />
-                      </svg>
-                    )}
-                  </div>
-                </div>
-                <span className="text-sm text-zinc-600 leading-snug">
-                  {t.agreePrefix}{" "}
-                  <a
-                    href="/terms"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-orange-500 hover:text-orange-600 underline underline-offset-2 font-medium transition-colors"
-                  >
-                    {t.termsLink}
-                  </a>
-                  {t.agreeSuffix ? ` ${t.agreeSuffix}` : ""}
-                </span>
-              </label>
+            {/* Consent */}
+            <div className="flex flex-col gap-3">
+              {/* Parent / guardian consent (under 18 only) */}
+              {isMinor && (
+                <CheckBox
+                  checked={guardianConsent}
+                  onChange={setGuardianConsent}
+                >
+                  {t.guardianConsent}
+                </CheckBox>
+              )}
+
+              {/* Terms of use + privacy notice */}
+              <CheckBox checked={agreed} onChange={setAgreed}>
+                {t.agreePrefix}{" "}
+                <a
+                  href="/terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-orange-500 hover:text-orange-600 underline underline-offset-2 font-medium transition-colors"
+                >
+                  {t.termsLink}
+                </a>{" "}
+                {t.agreeMiddle}{" "}
+                <a
+                  href="/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-orange-500 hover:text-orange-600 underline underline-offset-2 font-medium transition-colors"
+                >
+                  {t.privacyLink}
+                </a>
+                {t.agreeSuffix ? ` ${t.agreeSuffix}` : ""}
+              </CheckBox>
             </div>
 
             {/* Button */}
@@ -449,6 +492,8 @@ export default function RegisterPage() {
               </Link>
             </div>
           </div>
+
+          <LegalFooter />
         </div>
       </div>
     </main>
