@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# supabase sql (run manually in the Supabase SQL editor)
+supabase/*.sql
