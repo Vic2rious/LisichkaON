@@ -63,7 +63,7 @@ export const privacyTranslations: Record<LangCode, LegalDocument> = {
         blocks: [
           [
             "Du selbst siehst deine eigenen Daten.",
-            "Vom Vorstand benannte Administratoren sehen, wer sich zu einer Probe eingetragen hat (Name, Probe, Uhrzeit).",
+            "Vom Vorstand benannte Administratoren sehen deine Profildaten (Name, Altersgruppe, Foto, freiwillige Angaben, Registrierungsdatum) und deine Anwesenheitseinträge. Deine E-Mail-Adresse und dein Passwort sehen sie nicht.",
             "Wir verkaufen deine Daten nicht und nutzen sie nicht für Werbung.",
           ],
           "Wir setzen folgende Dienstleister als Auftragsverarbeiter (Art. 28 DSGVO) ein:",
@@ -149,7 +149,7 @@ export const privacyTranslations: Record<LangCode, LegalDocument> = {
         blocks: [
           [
             "You can see your own data.",
-            "Admins appointed by the club board can see who checked in to a rehearsal (name, rehearsal, time).",
+            "Admins appointed by the club board can see your profile (name, age range, photo, optional answers, registration date) and your attendance records. They can't see your email address or password.",
             "We don't sell your data or use it for advertising.",
           ],
           "We use these service providers as processors (Art. 28 GDPR):",
@@ -235,7 +235,7 @@ export const privacyTranslations: Record<LangCode, LegalDocument> = {
         blocks: [
           [
             "Ти виждаш собствените си данни.",
-            "Администратори, определени от управителния съвет, виждат кой се е отбелязал на репетиция (име, репетиция, час).",
+            "Администратори, определени от управителния съвет, виждат профила ти (име, възрастова група, снимка, доброволни отговори, дата на регистрация) и записите ти за присъствие. Те не виждат имейл адреса и паролата ти.",
             "Не продаваме данните ти и не ги използваме за реклама.",
           ],
           "Използваме следните доставчици като обработващи лични данни (чл. 28 от ОРЗД):",
